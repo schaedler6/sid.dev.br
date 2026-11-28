@@ -77,3 +77,46 @@
   inset-inline-start: 1rem;
   inset-block-start: .875rem;
 }
+
+.seo-context {
+  margin-block-start: 1.25rem;
+  color: var(--muted);
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.livro-author-link {
+  display: inline-block;
+  max-width: 100%;
+  padding-block: .5rem;
+  color: var(--cyan);
+  font-weight: 700;
+  line-height: 1.6;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+
+.livro-faq details {
+  margin-block-start: 1rem;
+  padding-block: 1rem;
+  border-block-start: 1px solid rgba(255, 255, 255, .14);
+}
+
+.livro-faq summary {
+  min-height: 44px;
+  padding-block: .5rem;
+  cursor: pointer;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.livro-faq summary::marker { color: var(--cyan); }
+.livro-faq p { line-height: 1.7; }
+.livro-faq a { color: var(--cyan); text-decoration: underline; text-underline-offset: .25em; }
+.livro-extra h2 { line-height: 1.3; }
+
+.livro-author-link:focus-visible, .livro-faq summary:focus-visible, .livro-faq a:focus-visible {
+  outline: 3px solid var(--cyan);
+  outline-offset: 4px;
+  border-radius: .25rem;
+}
