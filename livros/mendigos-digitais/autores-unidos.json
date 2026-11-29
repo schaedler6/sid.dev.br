@@ -25,7 +25,7 @@
     "@type": "Person",
     "@id": "https://sid.dev.br/#sid-schaedler",
     "name": "Sid Schaedler",
-    "url": "https://sid.dev.br/"
+    "url": "https://sid.dev.br/autor/"
   },
   "publisher": {
     "@type": "Organization",
