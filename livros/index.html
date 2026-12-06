@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Catálogo de livros de Sid Schaedler. Conheça Mendigos Digitais e Minha Vó Era Vida Loca e Agora é Gamer.">
+  <link rel="canonical" href="https://sid.dev.br/livros/">
+  <link rel="icon" href="/favicon.ico">
+  <title>Livros de Sid Schaedler | SID.DEV.BR</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #05030a;
+      --panel: #13101d;
+      --border: #383141;
+      --text: #f8fafc;
+      --muted: #c1bacb;
+      --blue: #00d9ff;
+      --pink: #ff3df2;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(ellipse at top left, #092631, transparent 55%),
+        radial-gradient(ellipse at bottom right, #29102c, transparent 55%), var(--bg);
+      color: var(--text);
+      font: 1rem/1.6 Arial, Helvetica, sans-serif;
+    }
+    a { color: var(--blue); text-underline-offset: .2em; }
+    a:focus-visible { outline: 2px solid var(--pink); outline-offset: 4px; }
+    .shell { width: min(72rem, calc(100% - 2rem)); margin-inline: auto; }
+    header { border-bottom: 1px solid var(--border); }
+    nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1rem; }
+    .brand { color: var(--text); font-weight: 900; letter-spacing: .12em; text-decoration: none; }
+    .brand span { color: var(--blue); }
+    main { padding-block: clamp(2.5rem, 7vw, 5rem); }
+    h1 { margin: 0; font-size: clamp(2.5rem, 8vw, 5rem); line-height: 1; letter-spacing: -.05em; }
+    .intro { margin: .8rem 0 2rem; color: var(--muted); }
+    .catalog { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 1.25rem; }
+    .book {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      align-items: start;
+      gap: 1.2rem;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: clamp(1rem, 3vw, 1.5rem);
+    }
+    .cover { display: block; width: 100%; aspect-ratio: 2 / 3; object-fit: contain; object-position: top center; }
+    h2 { margin: 0; font-size: clamp(1.35rem, 2.5vw, 1.85rem); line-height: 1.15; }
+    .subtitle { display: block; margin-top: .4rem; color: var(--muted); font-size: 1rem; }
+    .description { color: var(--muted); }
+    .actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+    .button {
+      padding: .55rem .8rem;
+      border: 1px solid var(--blue);
+      border-radius: .5rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .button.primary { background: var(--blue); color: var(--bg); }
+    .button:hover { border-color: var(--text); }
+    footer { border-top: 1px solid var(--border); padding-block: 1.25rem; color: var(--muted); }
+    @media (max-width: 34rem) {
+      .book { grid-template-columns: 1fr; }
+      .cover { width: min(100%, 13rem); justify-self: center; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="shell" aria-label="Navegação principal">
+      <a class="brand" href="/">SID<span>.DEV.BR</span></a>
+      <a href="/">Voltar ao portfólio</a>
+    </nav>
+  </header>
+  <main class="shell">
+    <h1>Livros</h1>
+    <p class="intro">Ficção de SID SCHAEDLER</p>
+    <div class="catalog">
+      <article class="book" aria-labelledby="mendigos">
+        <img class="cover" src="./mendigos-digitais/capa.webp" alt="Capa de Mendigos Digitais">
+        <div>
+          <h2 id="mendigos">Mendigos Digitais <span class="subtitle">Lado A: A Moeda e o Espelho</span></h2>
+          <p class="description">Na rede fictícia ClikClak, presentes em lives, romances improváveis e disputas por atenção dão forma a uma sátira sobre a vontade de ser visto.</p>
+          <div class="actions">
+            <a class="button" href="./mendigos-digitais/">Conhecer o livro</a>
+            <a class="button primary" href="https://clubedeautores.com.br/livro/mendigos-digitais">Comprar no Clube de Autores</a>
+          </div>
+        </div>
+      </article>
+      <article class="book" aria-labelledby="gamer">
+        <img class="cover" src="/assets/images/galeria-curada/capanova-lossless.webp" alt="Capa de Minha Vó Era Vida Loca e Agora é Gamer">
+        <div>
+          <h2 id="gamer">Minha Vó Era Vida Loca e Agora é Gamer</h2>
+          <p class="description">Uma aventura com humor e afeto sobre família, memória e a confusão que a tecnologia traz à vida cotidiana.</p>
+          <div class="actions">
+            <a class="button primary" href="https://a.co/d/0f5F0sud">Ver na Amazon</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+  <footer><div class="shell">SID SCHAEDLER</div></footer>
+</body>
+</html>
