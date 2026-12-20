@@ -8,7 +8,6 @@ on:
 
 permissions:
   contents: read
-  deployments: write
 
 concurrency:
   group: deploy-mirrors-${{ github.ref }}
@@ -23,6 +22,8 @@ jobs:
     steps:
       - name: Baixar o repositório
         uses: actions/checkout@v6
+        with:
+          persist-credentials: false
 
       - name: Configurar Node.js
         uses: actions/setup-node@v6
@@ -63,34 +64,46 @@ jobs:
           echo "Total de arquivos preparados:"
           find .deploy/site -type f | wc -l
 
-      - name: Validar credenciais da Cloudflare
+      - name: Instalar Wrangler
+        run: npm install --prefix "$RUNNER_TEMP/wrangler-cli" --no-fund --no-audit wrangler@4.176.0
+
+      - name: Publicar no Cloudflare Pages
         shell: bash
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_SEND_METRICS: "false"
+          NODE_OPTIONS: --dns-result-order=ipv4first
         run: |
           set -euo pipefail
-          test -n "${CLOUDFLARE_API_TOKEN}"
-          test -n "${CLOUDFLARE_ACCOUNT_ID}"
-
-      - name: Publicar no Cloudflare Pages
-        id: cloudflare-deploy
-        uses: cloudflare/wrangler-action@v3
-        env:
-          NODE_OPTIONS: --dns-result-order=ipv4first
-          WRANGLER_SEND_METRICS: "false"
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          wranglerVersion: "4.176.0"
-          command: pages deploy .deploy/site --project-name=siddevbr-cloud-mirror --branch=main --commit-hash=${{ github.sha }}
-          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Identificar erros de conexão sem expor credenciais
-        if: failure() && steps.cloudflare-deploy.outcome == 'failure'
-        shell: bash
-        run: |
-          node -e "fetch('https://api.cloudflare.com/client/v4/', {signal: AbortSignal.timeout(15000)}).then(r => console.log('API Cloudflare HTTP', r.status)).catch(e => console.log('Conexão Cloudflare:', e.cause?.code ?? e.name))"
+          export CLOUDFLARE_ACCOUNT_ID="$(printf '%s' "$CLOUDFLARE_ACCOUNT_ID" | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//')"
+          export CLOUDFLARE_API_TOKEN="$(printf '%s' "$CLOUDFLARE_API_TOKEN" | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//')"
+          if [[ ! "$CLOUDFLARE_ACCOUNT_ID" =~ ^[a-fA-F0-9]{32}$ ]]; then
+            echo "::error::CLOUDFLARE_ACCOUNT_ID precisa ser o ID da conta Cloudflare."
+            exit 1
+          fi
+          if [[ -z "$CLOUDFLARE_API_TOKEN" || "$CLOUDFLARE_API_TOKEN" =~ [[:space:][:cntrl:]] ]]; then
+            echo "::error::Verifique o formato de CLOUDFLARE_API_TOKEN."
+            exit 1
+          fi
+          echo "::add-mask::$CLOUDFLARE_API_TOKEN"
+          echo "::add-mask::$CLOUDFLARE_ACCOUNT_ID"
+          node <<'NODE'
+          const { CLOUDFLARE_ACCOUNT_ID: account, CLOUDFLARE_API_TOKEN: token } = process.env;
+          fetch('https://api.cloudflare.com/client/v4/accounts/' + account + '/pages/projects/siddevbr-cloud-mirror', {
+            headers: {Authorization: 'Bearer ' + token},
+            redirect: 'error',
+            signal: AbortSignal.timeout(20000)
+          }).then(response => {
+            console.log('Projeto Pages HTTP', response.status);
+            if (!response.ok) process.exitCode = 1;
+          }).catch(error => {
+            console.error('Conexão com Pages:', error.cause?.code ?? error.name);
+            process.exitCode = 1;
+          });
+          NODE
+          "$RUNNER_TEMP/wrangler-cli/node_modules/.bin/wrangler" pages deploy .deploy/site \
+            --project-name=siddevbr-cloud-mirror --branch=main --commit-hash="$GITHUB_SHA"
 
       - name: Verificar Cloudflare publicado
         shell: bash
