@@ -1,0 +1,8 @@
+.story{font-size:1.1rem;overflow-wrap:anywhere}
+.story h1{font-size:clamp(2rem,5.2vw,3.9rem)}
+.story h2{margin-top:1.6em}
+.story li{margin:.8em 0}
+.story code{font-size:.95em;color:var(--cyan)}
+.story pre{padding:1.15rem;background:var(--surface);border:1px solid var(--line);border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6}
+.story aside{margin-top:2.4rem}
+@media(max-width:500px){.story{font-size:1rem}.story pre{font-size:.91rem;padding:.85rem}}

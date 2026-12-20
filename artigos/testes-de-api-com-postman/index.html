@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testes de API com Postman e JSONPlaceholder | Sidinei Schaedler</title>
+<meta name="description" content="Como testar GET /posts/1 no Postman, conferir os campos do JSON e detectar uma resposta com o registro errado mesmo quando o servidor retorna HTTP 200.">
+<link rel="canonical" href="https://sid.dev.br/artigos/testes-de-api-com-postman/">
+<link rel="stylesheet" href="/editorial.css">
+<link rel="stylesheet" href="/artigos/qa.css">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Testes de API com Postman e JSONPlaceholder">
+<meta property="og:description" content="Como testar GET /posts/1 no Postman, conferir os campos do JSON e detectar uma resposta com o registro errado mesmo quando o servidor retorna HTTP 200.">
+<meta property="og:url" content="https://sid.dev.br/artigos/testes-de-api-com-postman/">
+<meta property="og:image" content="https://sid.dev.br/assets/images/galeria-curada/sid_visual.JPG">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Testes de API com Postman e JSONPlaceholder",
+  "description": "Como testar GET /posts/1 no Postman, conferir os campos do JSON e detectar uma resposta com o registro errado mesmo quando o servidor retorna HTTP 200.",
+  "url": "https://sid.dev.br/artigos/testes-de-api-com-postman/",
+  "mainEntityOfPage": "https://sid.dev.br/artigos/testes-de-api-com-postman/",
+  "inLanguage": "pt-BR",
+  "author": {
+    "@type": "Person",
+    "@id": "https://sid.dev.br/#sid-schaedler",
+    "name": "Sidinei Schaedler",
+    "url": "https://sid.dev.br/"
+  },
+  "isPartOf": {
+    "@id": "https://sid.dev.br/artigos/#pagina"
+  }
+}</script>
+</head>
+<body><a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+<div class="wrap2">
+<header class="top"><a href="/"><strong>SIDINEI <span>SCHAEDLER</span></strong></a>
+<nav class="bar" aria-label="Navegação"><a href="/#qa">Portfólio de QA</a><a href="/artigos/">Artigos</a><a href="/livros/">Livros</a></nav></header>
+<main id="conteudo"><article class="story">
+<header><div class="kicker">QA JÚNIOR • GUIA PRÁTICO</div>
+<h1>Testes de API com Postman e JSONPlaceholder</h1><p class="lede">Você pediu o post de número um e recebeu o de número dois. O servidor respondeu com sucesso. Qual teste percebe a troca?</p><p>Por <a href="/#qa">Sidinei Schaedler</a></p></header>
+<h2>Reproduza a consulta</h2>
+<p>Abra a <a href="https://github.com/schaedler6/qa-portfolio-sidinei/tree/main/03-testes-api/postman">pasta do Postman no GitHub</a>. Baixe os arquivos da coleção e do ambiente, importe os dois no Postman e selecione o ambiente. Confira se <code>base_url</code> vale <code>https://jsonplaceholder.typicode.com</code>.</p>
+<p>Abra <strong>API-001</strong>, confira o método <code>GET</code> e o endereço <code>{{base_url}}/posts/1</code>. Clique em <strong>Send</strong>. Na aba de resultados, confira as duas verificações da coleção. Uma espera o status <code>200</code>. A outra procura os campos <code>id</code>, <code>userId</code>, <code>title</code> e <code>body</code>.</p>
+<h2>Teste a identidade do registro</h2>
+<p>Os dois posts têm os mesmos campos. Para detectar a troca, acrescente esta verificação em uma cópia da requisição, na área de scripts executados depois da resposta.</p>
+<pre><code>pm.test("Retornou o post solicitado", () =&gt; {
+  const post = pm.response.json();
+  pm.expect(post.id).to.equal(1);
+});</code></pre>
+<p>Envie a consulta original. Depois altere apenas o final do endereço para <code>/posts/2</code> e envie de novo. Mantendo a expectativa em <code>1</code>, a terceira verificação deve falhar. Essa falha deliberada demonstra o que a asserção detecta. Restaure o endereço antes de salvar.</p>
+<h2>O que registrar no relatório</h2>
+<p>Anote o método, a URL, o status, o identificador esperado e o recebido. Identifique a segunda execução como controle negativo para que ninguém abra um chamado por um defeito simulado.</p>
+<p><a href="https://github.com/schaedler6/qa-portfolio-sidinei/blob/main/03-testes-api/casos-de-teste-api.md">Consultar os cinco casos de teste da API no GitHub</a></p>
+<aside>Próximo guia · <a href="/artigos/validar-links-com-python/">Automação com Python para validar links</a></aside>
+</article></main>
+<footer class="foot"><a href="/#qa">Ver projetos de QA</a><a href="/artigos/">Todos os artigos</a></footer></div></body></html>

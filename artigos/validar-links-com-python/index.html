@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Como validar links com Python e gerar um relatório de QA | Sidinei Schaedler</title>
+<meta name="description" content="Use um script Python para verificar links, gerar um relatório em Markdown e distinguir uma página ausente de um bloqueio de acesso ou erro de conexão.">
+<link rel="canonical" href="https://sid.dev.br/artigos/validar-links-com-python/">
+<link rel="stylesheet" href="/editorial.css">
+<link rel="stylesheet" href="/artigos/qa.css">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Como validar links com Python e gerar um relatório de QA">
+<meta property="og:description" content="Use um script Python para verificar links, gerar um relatório em Markdown e distinguir uma página ausente de um bloqueio de acesso ou erro de conexão.">
+<meta property="og:url" content="https://sid.dev.br/artigos/validar-links-com-python/">
+<meta property="og:image" content="https://sid.dev.br/assets/images/galeria-curada/sid_visual.JPG">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Como validar links com Python e gerar um relatório de QA",
+  "description": "Use um script Python para verificar links, gerar um relatório em Markdown e distinguir uma página ausente de um bloqueio de acesso ou erro de conexão.",
+  "url": "https://sid.dev.br/artigos/validar-links-com-python/",
+  "mainEntityOfPage": "https://sid.dev.br/artigos/validar-links-com-python/",
+  "inLanguage": "pt-BR",
+  "author": {
+    "@type": "Person",
+    "@id": "https://sid.dev.br/#sid-schaedler",
+    "name": "Sidinei Schaedler",
+    "url": "https://sid.dev.br/"
+  },
+  "isPartOf": {
+    "@id": "https://sid.dev.br/artigos/#pagina"
+  }
+}</script>
+</head>
+<body><a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+<div class="wrap2">
+<header class="top"><a href="/"><strong>SIDINEI <span>SCHAEDLER</span></strong></a>
+<nav class="bar" aria-label="Navegação"><a href="/#qa">Portfólio de QA</a><a href="/artigos/">Artigos</a><a href="/livros/">Livros</a></nav></header>
+<main id="conteudo"><article class="story">
+<header><div class="kicker">QA JÚNIOR • GUIA PRÁTICO</div>
+<h1>Como validar links com Python e gerar um relatório de QA</h1><p class="lede">Um recrutador clica em “Ver projeto” e chega à página inicial do GitHub. O link abre e o teste passa. Como encontrar esse erro?</p><p>Por <a href="/#qa">Sidinei Schaedler</a></p></header>
+<h2>Defina o destino esperado</h2>
+<p>Escolha um link do portfólio e anote o que deve aparecer após o clique. Por exemplo, o cartão “Testes de API” precisa levar à pasta <code>03-testes-api</code> do repositório de QA. Uma página inicial que abre normalmente ainda deixa o leitor sem os casos de teste.</p>
+<h2>Gere o relatório</h2>
+<p>Baixe <a href="https://github.com/schaedler6/qa-portfolio-sidinei/blob/main/04-automacao-qa/python/validar_links_site.py">validar_links_site.py no GitHub</a>. O script usa a biblioteca padrão do Python. Abra o arquivo e inclua na lista <code>URLS</code> o endereço que deseja verificar, entre aspas e separado dos demais por vírgula.</p>
+<p>No Windows, abra o PowerShell na pasta do arquivo e execute o comando abaixo com Python 3 instalado. Use um nome novo para preservar relatórios anteriores.</p>
+<pre><code>py -3 validar_links_site.py &gt; links-qa.md</code></pre>
+<p>Abra <code>links-qa.md</code>. Cada linha mostra a URL, o status, o resultado e o erro, quando houver. A função <code>verificar_url</code> usa um limite de dez segundos para operações de rede e acompanha redirecionamentos comuns.</p>
+<h2>Investigue o resultado</h2>
+<ul><li><strong>200</strong> · Confira o endereço final e o título no navegador. Um redirecionamento pode esconder um destino incorreto.</li>
+<li><strong>404</strong> · Compare o caminho com o nome atual da pasta ou do arquivo, inclusive as maiúsculas.</li>
+<li><strong>403</strong> · Verifique se o acesso exige login ou se o servidor restringe consultas automatizadas.</li>
+<li><strong>N/A</strong> · Leia a coluna de erro. Se a conexão expirou, repita o teste antes de registrar uma página ausente.</li></ul>
+<h2>Guarde uma evidência útil</h2>
+<p>Junte ao relatório o texto do cartão, o destino esperado e o endereço que abriu. Depois da correção, repita o clique e guarde os dois resultados. Assim outra pessoa consegue reproduzir o problema e conferir a solução.</p>
+<p><a href="https://github.com/schaedler6/qa-portfolio-sidinei/blob/main/02-bug-reports/bug-003-cards-qa-sem-link.md">Ver o relato original sobre os cartões do portfólio</a></p>
+<aside>Próximo guia · <a href="/artigos/testes-de-api-com-postman/">Testes de API com Postman</a></aside>
+</article></main>
+<footer class="foot"><a href="/#qa">Ver projetos de QA</a><a href="/artigos/">Todos os artigos</a></footer></div></body></html>

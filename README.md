@@ -10,6 +10,11 @@ Além do desenvolvimento de sistemas, também desenvolve projetos práticos envo
 
 No desktop, o orbe e as partículas entram em movimento assim que a página inicial carrega. No celular, o fundo anima e o vídeo do orbe fica fora do carregamento. A seção Livros apresenta as capas dos dois livros, com acesso à sinopse e à compra de Mendigos Digitais. [Site principal](https://sid.dev.br/) · [Netlify](https://siddevbr-mirror.netlify.app/) · [Cloudflare Pages](https://siddevbr-cloud-mirror.pages.dev/)
 
+## Guias práticos de QA
+
+- [Testes de API com Postman](https://sid.dev.br/artigos/testes-de-api-com-postman/)
+- [Automação com Python para validar links](https://sid.dev.br/artigos/validar-links-com-python/)
+
 ## Áreas principais
 
 - Análise e Desenvolvimento de Sistemas
