@@ -1,0 +1,52 @@
+name: IndexNow
+on:
+  push:
+    branches: [main]
+    paths: ['**/index.html', 'index.html']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Aguardar publicação e notificar páginas alteradas
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib, subprocess, time, urllib.request, urllib.parse
+          base = 'https://sid.dev.br/'
+          key = '9e87a34d23f8f90892cb1f1aa6e62945'
+          def read(url):
+              with urllib.request.urlopen(url, timeout=12) as r:
+                  return r.read()
+          if os.environ['GITHUB_EVENT_NAME'] == 'workflow_dispatch':
+              paths = [str(p) for p in pathlib.Path('.').rglob('index.html')]
+          else:
+              paths = subprocess.check_output(['git','diff','--name-only','-z','HEAD^','HEAD']).decode().split('\0')
+          pages = {base+urllib.parse.quote(p[:-10]):pathlib.Path(p).read_bytes()
+                   for p in paths if pathlib.Path(p).name=='index.html' and pathlib.Path(p).is_file()}
+          if not pages:
+              raise SystemExit(0)
+          pending = {**pages, base+key+'.txt':key.encode()}
+          for _ in range(18):
+              for url in list(pending):
+                  try:
+                      if read(url+'?rev='+os.environ['GITHUB_SHA']).strip()==pending[url].strip():
+                          del pending[url]
+                  except OSError:
+                      pass
+              if not pending:
+                  break
+              time.sleep(12)
+          if pending:
+              raise SystemExit('Publicação não confirmada: '+str(list(pending)))
+          body = json.dumps(dict(host='sid.dev.br',key=key,urlList=list(pages))).encode()
+          req = urllib.request.Request('https://api.indexnow.org/indexnow',data=body,headers={'Content-Type':'application/json; charset=utf-8'})
+          with urllib.request.urlopen(req,timeout=25) as result:
+              print('IndexNow',result.status,list(pages))
+          PY

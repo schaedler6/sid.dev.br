@@ -1,0 +1,28 @@
+@import url('/autor/autor.css');
+.wrap2{width:min(1110px,90%);margin:auto}
+.top,.foot,.bar{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.top,.foot{padding:25px 0;border-bottom:1px solid var(--line)}
+.foot{border-top:1px solid var(--line);margin-top:64px;color:var(--muted)}
+.top a,.foot a,.bar a{text-decoration:none;font-size:.91rem}
+.top a:hover,.foot a:hover,.bar a:hover{text-decoration:underline}
+.top strong,.kicker,.num{color:var(--cyan);font-weight:750;letter-spacing:.11em;font-size:.82rem}
+.top strong span,.num{color:var(--magenta)}
+.hero2{display:grid;grid-template-columns:1.6fr 1fr;align-items:center;gap:6%;padding:64px 0;background:radial-gradient(closest-side at 78% 50%,#17434c,transparent)}
+.hero2 img{display:block;width:min(76%,285px);margin:auto;box-shadow:0 20px 60px #0009;transform:rotate(3deg)}
+.wrap2 h1,.wrap2 h2{font-family:'Archivo Black',Arial,sans-serif;letter-spacing:-.045em;line-height:1.09;text-wrap:balance;margin:18px 0}
+.wrap2 h1{font-size:clamp(2.35rem,6vw,4.8rem)}
+.wrap2 h2{font-size:clamp(1.55rem,3vw,2.3rem)}
+.lede{font-size:clamp(1.1rem,2vw,1.35rem);line-height:1.6;color:var(--muted);max-width:48ch}
+.pill{display:inline-block;background:var(--cyan);color:#08151a;padding:12px 21px;border-radius:28px;font-weight:700;text-decoration:none;margin:12px 0}
+.pill:hover{background:white}
+.row2{border-top:1px solid var(--line);padding:34px 0;display:grid;grid-template-columns:1fr 2fr;gap:24px}
+.row2 p{margin:0 0 15px}.row2 a,.story a{color:var(--cyan)}
+.downloads a{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.downloads a:hover,.row2 h2 a:hover{color:white}
+.downloads small,.note{color:var(--muted);font-size:.87rem}
+.story{max-width:740px;margin:64px auto}
+.prose p{font:1.32rem/1.75 Georgia,serif;margin:1.35em 0}
+.prose h2{margin-top:1.6em}.story aside{padding:26px 0;border-top:1px solid var(--line)}
+.story header{padding-bottom:24px;border-bottom:1px solid var(--line)}
+.wrap2 a{overflow-wrap:anywhere}
+@media(max-width:690px){.hero2,.row2{grid-template-columns:1fr;gap:20px}.hero2{padding:34px 0}.hero2 img{width:175px}.bar{gap:13px}.story{margin:36px auto}.row2{padding:24px 0}.prose p{font-size:1.18rem}}
