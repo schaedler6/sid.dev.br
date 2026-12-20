@@ -27,7 +27,7 @@ jobs:
       - name: Configurar Node.js
         uses: actions/setup-node@v6
         with:
-          node-version: "22"
+          node-version: "24"
           package-manager-cache: false
 
       - name: Preparar cópia pública limpa
@@ -82,9 +82,15 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          wranglerVersion: "4.114.0"
+          wranglerVersion: "4.176.0"
           command: pages deploy .deploy/site --project-name=siddevbr-cloud-mirror --branch=main --commit-hash=${{ github.sha }}
           gitHubToken: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Identificar erros de conexão sem expor credenciais
+        if: failure() && steps.cloudflare-deploy.outcome == 'failure'
+        shell: bash
+        run: |
+          node -e "fetch('https://api.cloudflare.com/client/v4/', {signal: AbortSignal.timeout(15000)}).then(r => console.log('API Cloudflare HTTP', r.status)).catch(e => console.log('Conexão Cloudflare:', e.cause?.code ?? e.name))"
 
       - name: Verificar Cloudflare publicado
         shell: bash
