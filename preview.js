@@ -171,6 +171,18 @@ updateHeroOrb();
       .replaceAll("'", "&#039;");
   }
 
+  function safeProjectUrl(value, codeLink = false) {
+    if (typeof value !== "string") return "";
+    try {
+      const url = new URL(value);
+      if (url.protocol !== "https:" || url.username || url.password) return "";
+      if (codeLink && url.origin !== "https://github.com") return "";
+      return escapeHtml(url.href);
+    } catch {
+      return "";
+    }
+  }
+
   function formatDate(value) {
     if (!value) return "";
     try {
@@ -212,9 +224,9 @@ updateHeroOrb();
       const description = escapeHtml(repo.description || "Projeto público no GitHub.");
       const language = escapeHtml(repo.language || "Repositório");
       const updated = formatDate(repo.updated_at);
-      const stars = repo.stargazers_count || 0;
-      const htmlUrl = escapeHtml(repo.html_url);
-      const homepage = repo.homepage ? escapeHtml(repo.homepage) : "";
+      const stars = Number.isSafeInteger(repo.stargazers_count) ? repo.stargazers_count : 0;
+      const htmlUrl = safeProjectUrl(repo.html_url, true) || `https://github.com/${GITHUB_USER}`;
+      const homepage = safeProjectUrl(repo.homepage);
 
       return `
         <article class="github-card reveal active">
