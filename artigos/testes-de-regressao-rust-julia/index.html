@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testes de regressão com Rust e Julia | Sidinei Schaedler</title>
+<meta name="description" content="Compare resultados de testes com QA Diff em Rust e use QA Stability em Julia para encontrar falhas intermitentes que a última execução esconde.">
+<link rel="canonical" href="https://sid.dev.br/artigos/testes-de-regressao-rust-julia/">
+<link rel="stylesheet" href="/editorial.css">
+<link rel="stylesheet" href="/artigos/qa.css">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Testes de regressão com Rust e Julia">
+<meta property="og:description" content="Compare resultados de testes com QA Diff em Rust e use QA Stability em Julia para encontrar falhas intermitentes que a última execução esconde.">
+<meta property="og:url" content="https://sid.dev.br/artigos/testes-de-regressao-rust-julia/">
+<meta property="og:image" content="https://sid.dev.br/assets/images/galeria-curada/sid_visual.JPG">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Testes de regressão com Rust e Julia",
+  "description": "Compare resultados de testes com QA Diff em Rust e use QA Stability em Julia para encontrar falhas intermitentes que a última execução esconde.",
+  "url": "https://sid.dev.br/artigos/testes-de-regressao-rust-julia/",
+  "mainEntityOfPage": "https://sid.dev.br/artigos/testes-de-regressao-rust-julia/",
+  "inLanguage": "pt-BR",
+  "author": {
+    "@type": "Person",
+    "@id": "https://sid.dev.br/#sid-schaedler",
+    "name": "Sidinei Schaedler",
+    "url": "https://sid.dev.br/"
+  },
+  "isPartOf": {
+    "@id": "https://sid.dev.br/artigos/#pagina"
+  }
+}</script>
+</head>
+<body><a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+<div class="wrap2">
+<header class="top"><a href="/"><strong>SIDINEI <span>SCHAEDLER</span></strong></a>
+<nav class="bar" aria-label="Navegação"><a href="/#qa">Portfólio de QA</a><a href="/artigos/">Artigos</a><a href="/livros/">Livros</a></nav></header>
+<main id="conteudo"><article class="story">
+<header><div class="kicker">QA JÚNIOR • GUIA PRÁTICO</div>
+<h1>Testes de regressão com Rust e Julia</h1><p class="lede">O teste passou na primeira execução e na última. O que aconteceu no meio?</p><p>Por <a href="/#qa">Sidinei Schaedler</a></p></header>
+<p>Considere três execuções simuladas do teste <code>API-001</code>. O resultado foi <strong>PASS → FAIL → PASS</strong>. Se você olhar só para as pontas, parece que nada mudou. Para entender o que ocorreu, vamos usar os mesmos arquivos em duas ferramentas do meu portfólio.</p>
+<h2>Prepare os dados</h2>
+<p>Com Git, Rust estável e Julia a partir da versão 1.10 instalados, abra o terminal e baixe o repositório. Se já tiver uma cópia atualizada, comece na raiz do projeto.</p>
+<pre><code>git clone https://github.com/schaedler6/qa-portfolio-sidinei.git
+cd qa-portfolio-sidinei</code></pre>
+<p>Em <a href="https://github.com/schaedler6/qa-portfolio-sidinei/tree/main/08-qa-stability/examples">examples</a>, cada linha traz o identificador do teste, uma tabulação e o resultado. A ordem dos arquivos define a sequência das execuções.</p>
+<h2>Rust compara duas execuções</h2>
+<p>Use o <a href="https://github.com/schaedler6/qa-portfolio-sidinei/tree/main/07-qa-diff">QA Diff</a> para comparar a primeira execução com a segunda.</p>
+<pre><code>cd 07-qa-diff
+cargo run --offline --locked -- ../08-qa-stability/examples/01.tsv ../08-qa-stability/examples/02.tsv</code></pre>
+<p>O relatório identifica a mudança no primeiro teste.</p>
+<pre><code>[REGRESSÃO] API-001 | PASS -&gt; FAIL</code></pre>
+<p>O código de saída <code>1</code> é esperado. Além da regressão, o teste <code>PERFIL</code> passou a ser ignorado. Se você trocar o segundo arquivo por <code>03.tsv</code>, <code>API-001</code> deixa de aparecer porque passou nas duas pontas. O relatório ainda aponta outros alertas.</p>
+<h2>Julia acompanha a sequência</h2>
+<p>Na pasta do Rust, mude para a pasta do <a href="https://github.com/schaedler6/qa-portfolio-sidinei/tree/main/08-qa-stability">QA Stability</a> e informe as três execuções.</p>
+<pre><code>cd ../08-qa-stability
+julia --project=. bin/qa-stability.jl examples/01.tsv examples/02.tsv examples/03.tsv</code></pre>
+<p><code>API-001</code> e <code>LOGIN</code> falharam uma vez em três execuções. A diferença está na ordem dos resultados.</p>
+<ul><li><strong>API-001</strong> · PASS → FAIL → PASS. Houve duas trocas. O relatório marca o teste como oscilante. Para investigar, repita o caso com a mesma versão do código e os mesmos dados.</li>
+<li><strong>LOGIN</strong> · PASS → PASS → FAIL. A falha apareceu na última execução. Comece pelas mudanças entre as duas versões mais recentes.</li></ul>
+<p>Uma oscilação pode refletir uma correção legítima. Confira o histórico de mudanças antes de classificar o teste como instável. Também confira a cobertura. O caso <code>PAGAMENTO</code> foi ignorado em todas as execuções e ficou sem taxa de falha calculável.</p>
+<aside>Próximo guia · <a href="/artigos/testes-de-api-com-postman/">Testes de API com Postman</a></aside>
+</article></main>
+<footer class="foot"><a href="/#qa">Ver projetos de QA</a><a href="/artigos/">Todos os artigos</a></footer></div></body></html>

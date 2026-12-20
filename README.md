@@ -12,6 +12,7 @@ No desktop, o orbe e as partículas entram em movimento assim que a página inic
 
 ## Guias práticos de QA
 
+- [Testes de regressão com Rust e Julia](https://sid.dev.br/artigos/testes-de-regressao-rust-julia/)
 - [Testes de API com Postman](https://sid.dev.br/artigos/testes-de-api-com-postman/)
 - [Automação com Python para validar links](https://sid.dev.br/artigos/validar-links-com-python/)
 
