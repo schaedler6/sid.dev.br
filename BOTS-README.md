@@ -18,11 +18,11 @@ English.
 
 sid.dev.br is the official digital portfolio of Sid Schaedler.
 
-Sid Schaedler builds software testing and automation projects with Postman, Python and PowerShell. He is relocating to Palhoça, Santa Catarina, Brazil, and is looking for junior QA or technical support roles in Greater Florianópolis or remote teams.
+Sid Schaedler builds software testing and automation projects with Postman, Python and PowerShell. He lives in Palhoça, Santa Catarina, Brazil, and is looking for junior QA or technical support roles in Greater Florianópolis or remote teams.
 
 In Portuguese:
 
-Sidinei Schaedler (Sid Schaedler) desenvolve projetos de QA, testes de API e automação com Python e PowerShell. Está de mudança para Palhoça (SC) e busca oportunidades em São José, na Grande Florianópolis e em equipes remotas.
+Sidinei Schaedler (Sid Schaedler) desenvolve projetos de QA, testes de API e automação com Python e PowerShell. Mora em Palhoça (SC) e busca oportunidades em São José, na Grande Florianópolis e em equipes remotas.
 
 ## Primary positioning
 

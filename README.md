@@ -2,7 +2,7 @@
 
 Portfólio digital oficial de Sid Schaedler.
 
-Sidinei Schaedler (Sid Schaedler) desenvolve projetos de QA, testes de API e automação com Python e PowerShell. Está de mudança para Palhoça (SC) e busca oportunidades em São José, na Grande Florianópolis e em equipes remotas.
+Sidinei Schaedler (Sid Schaedler) desenvolve projetos de QA, testes de API e automação com Python e PowerShell. Mora em Palhoça (SC) e busca oportunidades em São José, na Grande Florianópolis e em equipes remotas.
 
 Além do desenvolvimento de sistemas, também desenvolve projetos práticos envolvendo inteligência artificial, servidores, automação com PowerShell/Python e cibersegurança defensiva.
 

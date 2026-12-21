@@ -2,7 +2,7 @@
 
 Official digital portfolio of Sid Schaedler.
 
-Sid Schaedler builds software testing and automation projects with Postman, Python and PowerShell. He is relocating to Palhoça, Santa Catarina, Brazil, and is looking for junior QA or technical support roles in Greater Florianópolis or remote teams.
+Sid Schaedler builds software testing and automation projects with Postman, Python and PowerShell. He lives in Palhoça, Santa Catarina, Brazil, and is looking for junior QA or technical support roles in Greater Florianópolis or remote teams.
 
 In addition to systems development, Sid also builds practical projects involving artificial intelligence, servers, PowerShell/Python automation and defensive cybersecurity.
 
