@@ -1,6 +1,8 @@
 # Sobre Sid Schaedler
 
-Sou estudante de Análise e Desenvolvimento de Sistemas na Universidade Feevale. Minha experiência em suporte técnico inclui diagnóstico de problemas e documentação. Aplico essa experiência em projetos de QA, da definição dos cenários de teste ao registro de defeitos com evidências.
+Estou de mudança para Palhoça (SC) e busco oportunidades em QA e suporte técnico na Grande Florianópolis ou em equipes remotas. Cursei Análise e Desenvolvimento de Sistemas na Universidade Feevale e tranquei a matrícula.
+
+Minha experiência em suporte técnico inclui diagnóstico de problemas e documentação. Aplico essa experiência em projetos de QA, da definição dos cenários de teste ao registro de defeitos com evidências.
 
 ## Projetos de QA
 

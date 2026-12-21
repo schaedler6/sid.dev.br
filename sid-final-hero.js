@@ -1,6 +1,6 @@
 (function () {
   const heroText =
-    "Estudante de ADS na Feevale, criando projetos com IA local, automação, servidores e cibersegurança defensiva.";
+    "Desenvolvo projetos com IA local, automação, servidores e cibersegurança defensiva.";
 
   const secondaryText =
     "Construo laboratórios defensivos, assistentes locais, automações com PowerShell/Python e sistemas que transformam conhecimento em ferramenta.";

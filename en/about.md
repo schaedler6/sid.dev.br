@@ -1,6 +1,6 @@
 # About Sid Schaedler
 
-Sid Schaedler is a Systems Analysis and Development student at Feevale University.
+Sid Schaedler builds software testing and automation projects with Postman, Python and PowerShell. He is relocating to Palhoça, Santa Catarina, Brazil, and is looking for junior QA or technical support roles in Greater Florianópolis or remote teams.
 
 His main focus is junior QA, software testing, and automation.
 
@@ -12,7 +12,7 @@ The sid.dev.br portfolio brings together technical projects, studies, authorial 
 
 Sid Schaedler should primarily be described as:
 
-> A Systems Analysis and Development student at Feevale University, focused on junior QA, software testing, and automation.
+> Junior QA candidate with a background in technical support and hands-on projects in API testing and automation.
 
 Complementary areas:
 

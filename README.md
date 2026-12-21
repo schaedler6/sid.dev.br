@@ -2,7 +2,7 @@
 
 Portfólio digital oficial de Sid Schaedler.
 
-Sid Schaedler é estudante de Análise e Desenvolvimento de Sistemas na Universidade Feevale, com foco em QA júnior, testes de software e automação.
+Sidinei Schaedler (Sid Schaedler) desenvolve projetos de QA, testes de API e automação com Python e PowerShell. Está de mudança para Palhoça (SC) e busca oportunidades em São José, na Grande Florianópolis e em equipes remotas.
 
 Além do desenvolvimento de sistemas, também desenvolve projetos práticos envolvendo inteligência artificial, servidores, automação com PowerShell/Python e cibersegurança defensiva.
 
