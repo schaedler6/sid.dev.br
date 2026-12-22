@@ -33,6 +33,8 @@ Além dos projetos de QA, Sid também desenvolve projetos e estudos envolvendo:
 - GitHub: https://sid.dev.br/GITHUB.md
 - Livros e música: https://sid.dev.br/LIVROS-E-MUSICA.md
 - Mendigos Digitais, Lado A: https://sid.dev.br/livros/mendigos-digitais/
+- Abertura de O Alinhamento do Teclado, primeiro capítulo: https://sid.dev.br/livros/mendigos-digitais/#primeiro-capitulo
+- Mendigos Digitais, O Lado B da História (em breve): https://sid.dev.br/livros/mendigos-digitais/lado-b/
 - Contato: https://sid.dev.br/CONTATO.md
 - Contexto para LLMs: https://sid.dev.br/LLM-CONTEXT.md
 - Resumo para IA: https://sid.dev.br/AI-SUMMARY.md
