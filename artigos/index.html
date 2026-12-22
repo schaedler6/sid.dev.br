@@ -2,35 +2,120 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; form-action 'none'">
-<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Artigos de QA e crônicas digitais | Sid Schaedler</title>
-<meta name="description" content="Guias de QA com Rust, Julia, Postman e Python por Sidinei Schaedler e crônicas sobre lives e presentes virtuais.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'sha256-rglrs1K3x4AchNlDFhWTO9p7mFhDVY78iO/YpKIK0Sk='; style-src 'self'; img-src 'self'; font-src 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Entre telas, blog literário e guias de QA | Sid Schaedler</title>
+<meta name="description" content="Crônicas sobre redes sociais, lives e intimidade no blog de Sid Schaedler. Leia também o guia de Mendigos Digitais e os tutoriais de testes de software.">
 <link rel="canonical" href="https://sid.dev.br/artigos/">
 <link rel="stylesheet" href="/editorial.css">
+<link rel="stylesheet" href="/artigos/blog.css">
+<link rel="alternate" type="application/rss+xml" title="Entre telas | Sid Schaedler" href="/artigos/rss.xml">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="Artigos de QA e crônicas digitais | Sid Schaedler">
-<meta property="og:description" content="Guias de QA com Rust, Julia, Postman e Python por Sidinei Schaedler e crônicas sobre lives e presentes virtuais.">
+<meta property="og:title" content="Entre telas, blog literário e guias de QA">
+<meta property="og:description" content="Crônicas sobre redes sociais, lives e intimidade no blog de Sid Schaedler. Leia também o guia de Mendigos Digitais e os tutoriais de testes de software.">
 <meta property="og:url" content="https://sid.dev.br/artigos/">
 <meta property="og:image" content="https://sid.dev.br/livros/mendigos-digitais/capa-960.webp">
+<meta property="og:image:alt" content="Capa de Mendigos Digitais, de Sid Schaedler">
+<meta name="twitter:card" content="summary">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
-  "@type": "CollectionPage",
+  "@type": "Blog",
   "@id": "https://sid.dev.br/artigos/#pagina",
   "url": "https://sid.dev.br/artigos/",
-  "name": "Artigos de QA e crônicas digitais",
-  "description": "Guias de QA com Rust, Julia, Postman e Python por Sidinei Schaedler e crônicas sobre lives e presentes virtuais.",
+  "name": "Entre telas, blog literário e guias de QA",
+  "description": "Crônicas sobre redes sociais, lives e intimidade no blog de Sid Schaedler. Leia também o guia de Mendigos Digitais e os tutoriais de testes de software.",
   "inLanguage": "pt-BR",
-  "isPartOf": {
-    "@id": "https://sid.dev.br/#website"
+  "publisher": {
+    "@type": "Person",
+    "@id": "https://sid.dev.br/#sid-schaedler",
+    "name": "Sid Schaedler",
+    "url": "https://sid.dev.br/autor/"
   },
+  "blogPost": [
+    {
+      "@type": "BlogPosting",
+      "url": "https://sid.dev.br/artigos/por-que-todo-mundo-virou-mendigo-digital/",
+      "headline": "Por que todo mundo virou mendigo digital?",
+      "@id": "https://sid.dev.br/artigos/por-que-todo-mundo-virou-mendigo-digital/#pagina"
+    },
+    {
+      "@type": "BlogPosting",
+      "url": "https://sid.dev.br/artigos/curtidas-e-aprovacao/",
+      "headline": "Quando uma curtida vira obrigação",
+      "@id": "https://sid.dev.br/artigos/curtidas-e-aprovacao/#pagina"
+    },
+    {
+      "@type": "BlogPosting",
+      "url": "https://sid.dev.br/artigos/a-foto-que-ninguem-postou/",
+      "headline": "A foto que ninguém postou",
+      "@id": "https://sid.dev.br/artigos/a-foto-que-ninguem-postou/#pagina"
+    },
+    {
+      "@type": "BlogPosting",
+      "url": "https://sid.dev.br/artigos/psicologia-dos-presentes-virtuais/",
+      "headline": "Presentes virtuais e a vontade de retribuir",
+      "@id": "https://sid.dev.br/artigos/psicologia-dos-presentes-virtuais/#pagina"
+    },
+    {
+      "@type": "BlogPosting",
+      "url": "https://sid.dev.br/artigos/solidao-depois-da-live/",
+      "headline": "A solidão depois da live",
+      "@id": "https://sid.dev.br/artigos/solidao-depois-da-live/#pagina"
+    },
+    {
+      "@type": "BlogPosting",
+      "url": "https://sid.dev.br/artigos/o-trabalho-de-moderar-uma-live/",
+      "headline": "Quem cuida do chat enquanto a live acontece?",
+      "@id": "https://sid.dev.br/artigos/o-trabalho-de-moderar-uma-live/#pagina"
+    },
+    {
+      "@type": "BlogPosting",
+      "url": "https://sid.dev.br/artigos/economia-da-atencao/",
+      "headline": "A economia da atenção cabe numa padaria",
+      "@id": "https://sid.dev.br/artigos/economia-da-atencao/#pagina"
+    },
+    {
+      "@type": "BlogPosting",
+      "url": "https://sid.dev.br/artigos/relacionamentos-virtuais/",
+      "headline": "O casal que dividiu a senha e perdeu o sábado",
+      "@id": "https://sid.dev.br/artigos/relacionamentos-virtuais/#pagina"
+    },
+    {
+      "@type": "BlogPosting",
+      "url": "https://sid.dev.br/artigos/visualizado-sem-resposta/",
+      "headline": "Visualizado às quatro e dezessete",
+      "@id": "https://sid.dev.br/artigos/visualizado-sem-resposta/#pagina"
+    },
+    {
+      "@type": "BlogPosting",
+      "url": "https://sid.dev.br/artigos/livros-para-quem-gosta-de-black-mirror/",
+      "headline": "Livros para quem gosta de Black Mirror",
+      "@id": "https://sid.dev.br/artigos/livros-para-quem-gosta-de-black-mirror/#pagina"
+    }
+  ],
   "hasPart": [
-    {"@type":"Article","url":"https://sid.dev.br/artigos/presentes-virtuais-clube-de-leitura/","headline":"Quem ganha a palavra numa live?"},
-    {"@type":"TechArticle","url":"https://sid.dev.br/artigos/testes-de-regressao-rust-julia/","headline":"Testes de regressão com Rust e Julia"},
-    {"@type":"TechArticle","url":"https://sid.dev.br/artigos/testes-de-api-com-postman/","headline":"Testes de API com Postman e JSONPlaceholder"},
-    {"@type":"TechArticle","url":"https://sid.dev.br/artigos/validar-links-com-python/","headline":"Como validar links com Python e gerar um relatório de QA"},
+    {
+      "@type": "Article",
+      "url": "https://sid.dev.br/artigos/presentes-virtuais-clube-de-leitura/",
+      "headline": "Quem ganha a palavra numa live?"
+    },
+    {
+      "@type": "TechArticle",
+      "url": "https://sid.dev.br/artigos/testes-de-regressao-rust-julia/",
+      "headline": "Testes de regressão com Rust e Julia"
+    },
+    {
+      "@type": "TechArticle",
+      "url": "https://sid.dev.br/artigos/testes-de-api-com-postman/",
+      "headline": "Testes de API com Postman e JSONPlaceholder"
+    },
+    {
+      "@type": "TechArticle",
+      "url": "https://sid.dev.br/artigos/validar-links-com-python/",
+      "headline": "Como validar links com Python e gerar um relatório de QA"
+    },
     {
       "@type": "Article",
       "url": "https://sid.dev.br/artigos/quanto-custa-ouvir-seu-nome/",
@@ -46,13 +131,28 @@
 </head>
 <body><a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
 <div class="wrap2"><header class="top"><a href="/autor/"><strong>SID <span>SCHAEDLER</span></strong></a>
-<nav class="bar" aria-label="Navegação literária"><a href="/livros/">Livros</a><a href="/artigos/">Artigos</a><a href="/imprensa/">Imprensa</a><a href="/autor/">Autor</a></nav></header>
-<main id="conteudo"><div class="hero2"><div><div class="kicker">ARTIGOS • SID SCHAEDLER</div><h1>Guias de QA e crônicas digitais</h1><p class="lede">Escolha um guia para praticar testes de software ou leia as crônicas inspiradas em Mendigos Digitais.</p><a class="pill" href="#guias">Ver guias de QA</a><br><a class="pill" href="/livros/mendigos-digitais/amostra.pdf">Ler o primeiro capítulo em PDF</a></div><a href="/livros/mendigos-digitais/"><img src="/livros/mendigos-digitais/capa-960.webp" width="960" height="1440" alt="Mendigos Digitais, de Sid Schaedler. Conheça o livro"></a></div><article class="row2"><div class="num">CLUBE DE LEITURA</div><div><h2><a href="/artigos/presentes-virtuais-clube-de-leitura/">Quem ganha a palavra numa live?</a></h2><p>Trinta minutos para discutir presentes virtuais e aprovação nas redes com o primeiro capítulo de Mendigos Digitais.</p></div></article><article class="row2"><div class="num">ENSAIO 01 / 02</div><div><h2><a href="/artigos/quanto-custa-ouvir-seu-nome/">Quanto custa ouvir seu nome numa live?</a></h2><p>Um presente virtual dura poucos segundos na tela. O que fica para quem pagou por ele?</p></div></article><article class="row2"><div class="num">ENSAIO 02 / 02</div><div><h2><a href="/artigos/a-torcida-paga-a-conta/">Quando a torcida paga a conta</a></h2><p>Numa batalha de lives, quem está assistindo pode mudar o placar. Basta abrir a carteira.</p></div></article><section id="guias" aria-label="Guias de QA"><article class="row2"><div class="num">QA • RUST E JULIA</div><div><h2><a href="/artigos/testes-de-regressao-rust-julia/">Testes de regressão com Rust e Julia</a></h2><p>O teste passou na primeira execução e na última. O que aconteceu no meio?</p></div></article>
+<nav class="bar" aria-label="Navegação literária"><a href="/livros/">Livros</a><a href="/artigos/">Blog</a><a href="/imprensa/">Imprensa</a><a href="/autor/">Autor</a><a href="/imprensa/resenhas/">Resenhas</a></nav></header>
+<main id="conteudo">
+<div class="mast"><h1>Entre telas</h1><p>O blog de Sid Schaedler</p></div>
+<nav class="bar topics" aria-label="Seções do blog"><a href="#cronicas">Crônicas</a><a href="#leituras">Livros e debates</a><a href="#guias">Guias de QA</a><a href="/artigos/rss.xml">RSS literário ↗</a></nav>
+<div class="hero2"><div><div class="kicker">CRÔNICA EM DESTAQUE</div><h2><a href="/artigos/por-que-todo-mundo-virou-mendigo-digital/">Por que todo mundo virou mendigo digital?</a></h2><p class="lede">Ele escreveu “alguém aí?” para mais de duas mil pessoas. Queria uma resposta só.</p><a class="pill" href="/artigos/por-que-todo-mundo-virou-mendigo-digital/">Ler a crônica →</a></div>
+<a href="/livros/mendigos-digitais/"><img src="/livros/mendigos-digitais/capa-960.webp" width="960" height="1440" alt="Conheça Mendigos Digitais, de Sid Schaedler"></a></div>
+<section id="cronicas"><h2 class="rubrica">Crônicas da vida conectada</h2><article class="row2"><div class="num">APROVAÇÃO</div><div><h2><a href="/artigos/curtidas-e-aprovacao/">Quando uma curtida vira obrigação</a></h2><p>A família tinha um acordo que ninguém se lembrava de ter feito. Toda foto merecia um coração.</p></div></article>
+<article class="row2"><div class="num">APROVAÇÃO</div><div><h2><a href="/artigos/a-foto-que-ninguem-postou/">A foto que ninguém postou</a></h2><p>Um fotógrafo de aniversário recebe o pedido mais difícil da festa. Deixe uma foto fora do álbum.</p></div></article>
+<article class="row2"><div class="num">LIVES</div><div><h2><a href="/artigos/psicologia-dos-presentes-virtuais/">Presentes virtuais e a vontade de retribuir</a></h2><p>Uma chaleira apita no meio da transmissão. A apresentadora volta com uma dívida que não sabia ter feito.</p></div></article>
+<article class="row2"><div class="num">LIVES</div><div><h2><a href="/artigos/solidao-depois-da-live/">A solidão depois da live</a></h2><p>Duzentas pessoas deram boa-noite. Quando a tela apagou, ficou uma pergunta sobre o jantar.</p></div></article>
+<article class="row2"><div class="num">LIVES</div><div><h2><a href="/artigos/o-trabalho-de-moderar-uma-live/">Quem cuida do chat enquanto a live acontece?</a></h2><p>A moderadora precisou faltar. Em duas noites, o apresentador descobriu o tamanho do trabalho dela.</p></div></article>
+<article class="row2"><div class="num">TEMPO DE TELA</div><div><h2><a href="/artigos/economia-da-atencao/">A economia da atenção cabe numa padaria</a></h2><p>O padeiro instalou uma tela para distrair a fila. Logo precisou comprar uma campainha.</p></div></article>
+<article class="row2"><div class="num">INTIMIDADE</div><div><h2><a href="/artigos/relacionamentos-virtuais/">O casal que dividiu a senha e perdeu o sábado</a></h2><p>Dois namorados se separam e descobrem que ainda precisam decidir quem fica com a conta do cachorro.</p></div></article>
+<article class="row2"><div class="num">INTIMIDADE</div><div><h2><a href="/artigos/visualizado-sem-resposta/">Visualizado às quatro e dezessete</a></h2><p>Uma mensagem de sete palavras passa a tarde inteira mudando de sentido sem que ninguém toque nela.</p></div></article>
+</section>
+<section id="leituras"><h2 class="rubrica">Livros e debates</h2><article class="row2"><div class="num">LEITURAS</div><div><h2><a href="/artigos/livros-para-quem-gosta-de-black-mirror/">Livros para quem gosta de Black Mirror</a></h2><p>Vigilância, exclusão e aplausos à venda. Três leituras para escolher pelo incômodo que fica depois do episódio.</p></div></article><article class="row2"><div class="num">CLUBE DE LEITURA</div><div><h2><a href="/artigos/presentes-virtuais-clube-de-leitura/">Quem ganha a palavra numa live?</a></h2><p>Trinta minutos para discutir presentes virtuais e aprovação nas redes com o primeiro capítulo de Mendigos Digitais.</p></div></article><article class="row2"><div class="num">ENSAIO</div><div><h2><a href="/artigos/quanto-custa-ouvir-seu-nome/">Quanto custa ouvir seu nome numa live?</a></h2><p>Um presente virtual dura poucos segundos na tela. O que fica para quem pagou por ele?</p></div></article><article class="row2"><div class="num">ENSAIO</div><div><h2><a href="/artigos/a-torcida-paga-a-conta/">Quando a torcida paga a conta</a></h2><p>Numa batalha de lives, quem está assistindo pode mudar o placar. Basta abrir a carteira.</p></div></article></section>
+<section id="guias" aria-label="Guias de QA"><h2 class="rubrica">Guias de QA</h2><article class="row2"><div class="num">QA • RUST E JULIA</div><div><h2><a href="/artigos/testes-de-regressao-rust-julia/">Testes de regressão com Rust e Julia</a></h2><p>O teste passou na primeira execução e na última. O que aconteceu no meio?</p></div></article>
 <article class="row2"><div class="num">QA • POSTMAN</div><div><h2><a href="/artigos/testes-de-api-com-postman/">Testes de API com Postman</a></h2><p>Você pediu o post de número um e recebeu o de número dois. O servidor respondeu com sucesso. Qual teste percebe a troca?</p></div></article>
-<article class="row2"><div class="num">QA • PYTHON</div><div><h2><a href="/artigos/validar-links-com-python/">Automação com Python para validar links</a></h2><p>Um recrutador clica em “Ver projeto” e chega à página inicial do GitHub. O link abre e o teste passa. Como encontrar esse erro?</p></div></article></section></main>
-<footer>
+<article class="row2"><div class="num">QA • PYTHON</div><div><h2><a href="/artigos/validar-links-com-python/">Automação com Python para validar links</a></h2><p>Um recrutador clica em “Ver projeto” e chega à página inicial do GitHub. O link abre e o teste passa. Como encontrar esse erro?</p></div></article></section>
+</main><footer>
   <div class="foot" data-nosnippet>
     <a href="/">SID.DEV.BR</a>
-    <a href="/autor/#contato">Contato com o autor</a>
+    <a href="/artigos/rss.xml">RSS literário</a><a href="/autor/#contato">Contato com o autor</a>
   </div>
 </footer></div></body></html>

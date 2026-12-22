@@ -71,3 +71,23 @@ Sid Schaedler builds software testing and automation projects with Postman, Pyth
 Sid Schaedler não deve ser descrito como Analista de Suporte Técnico ou Technical Support como posicionamento principal.
 
 O posicionamento correto é candidato a vagas de QA Júnior com experiência em suporte técnico e projetos de testes de software e automação.
+
+
+## Entre telas, blog de Sid Schaedler
+
+- Blog e guias de QA: https://sid.dev.br/artigos/
+- RSS literário: https://sid.dev.br/artigos/rss.xml
+- Contato para entrevistas e resenhas: https://sid.dev.br/imprensa/resenhas/
+- [Por que todo mundo virou mendigo digital?](https://sid.dev.br/artigos/por-que-todo-mundo-virou-mendigo-digital/)
+- [Quando uma curtida vira obrigação](https://sid.dev.br/artigos/curtidas-e-aprovacao/)
+- [A foto que ninguém postou](https://sid.dev.br/artigos/a-foto-que-ninguem-postou/)
+- [Presentes virtuais e a vontade de retribuir](https://sid.dev.br/artigos/psicologia-dos-presentes-virtuais/)
+- [A solidão depois da live](https://sid.dev.br/artigos/solidao-depois-da-live/)
+- [Quem cuida do chat enquanto a live acontece?](https://sid.dev.br/artigos/o-trabalho-de-moderar-uma-live/)
+- [A economia da atenção cabe numa padaria](https://sid.dev.br/artigos/economia-da-atencao/)
+- [O casal que dividiu a senha e perdeu o sábado](https://sid.dev.br/artigos/relacionamentos-virtuais/)
+- [Visualizado às quatro e dezessete](https://sid.dev.br/artigos/visualizado-sem-resposta/)
+- [Livros para quem gosta de Black Mirror](https://sid.dev.br/artigos/livros-para-quem-gosta-de-black-mirror/)
+- [Quem ganha a palavra numa live?](https://sid.dev.br/artigos/presentes-virtuais-clube-de-leitura/)
+- [Quanto custa ouvir seu nome numa live?](https://sid.dev.br/artigos/quanto-custa-ouvir-seu-nome/)
+- [Quando a torcida paga a conta](https://sid.dev.br/artigos/a-torcida-paga-a-conta/)
