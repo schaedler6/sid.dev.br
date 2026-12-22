@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'sha256-t/iTRc5Q2LvppRUczO3yCuJAFyEvHBqwS5TgF8bk2rY='; script-src-attr 'none'; style-src 'self'; img-src 'self'; font-src 'self'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'sha256-6towoSMznNhhmQ6KNMyWH3Cv9NeZDvH63eE6PCzPOjE=' 'sha256-CtG5iiSzBxHhNVYMz/pWXO4nl78+LA3Q8qV1f40KeHM='; script-src-attr 'none'; style-src 'self'; img-src 'self'; font-src 'self'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sid Schaedler | Escritor de Mendigos Digitais</title>
   <meta name="description" content="Conheça Sid Schaedler, autor de Mendigos Digitais. Ficção sobre cultura digital, relações humanas e tecnologia. Biografia, livros e amostra de leitura.">
@@ -43,7 +43,6 @@
         "alternateName": ["Sid Schaedler", "SID SCHAEDLER"],
         "url": "https://sid.dev.br/autor/",
         "description": "Sid Schaedler é escritor, desenvolvedor e produtor musical. Escreve ficção satírica sobre relações humanas, tecnologia e vida nas redes sociais.",
-        "email": "mailto:schaedler6@msn.com",
         "sameAs": ["https://openlibrary.org/authors/OL17128857A/Sid_Schaedler", "https://clubedeautores.com.br/livros/autores/sid-schaedler", "https://github.com/schaedler6", "https://www.linkedin.com/in/sidschaedler/"]
       },
       {
@@ -181,12 +180,20 @@
       <h2 id="contato-titulo">Vamos conversar<br>sobre os livros?</h2>
       <div>
         <p>Para entrevistas, clubes de leitura, resenhas e outras conversas literárias:</p>
-        <a class="contact-email" href="mailto:schaedler6@msn.com?subject=Contato%20liter%C3%A1rio%20-%20Sid%20Schaedler">schaedler6@msn.com</a>
+        <a class="contact-email" href="https://www.linkedin.com/in/sidschaedler/" data-contact>Enviar e-mail</a>
         <p><a class="text-link" href="https://clubedeautores.com.br/livros/autores/sid-schaedler">Perfil do autor no Clube de Autores</a></p>
         <p><a class="text-link" href="https://openlibrary.org/authors/OL17128857A/Sid_Schaedler">Bibliografia de Sid Schaedler na Open Library</a></p>
       </div>
     </section>
   </main>
   <footer class="site-footer wrap"><p>SID SCHAEDLER · Livros e histórias</p><a href="/">SID.DEV.BR</a></footer>
+<script>document.querySelectorAll('a[data-contact]').forEach(link => {
+  const subject = location.pathname.startsWith('/autor/') ? 'Contato literário' : 'Contato profissional';
+  link.addEventListener('click', () => {
+    const address = atob('c2NoYWVkbGVyNkBtc24uY29t');
+    link.href = 'mailto:' + address + '?subject=' + encodeURIComponent(subject);
+    link.textContent = address;
+  }, {once: true});
+});</script>
 </body>
 </html>

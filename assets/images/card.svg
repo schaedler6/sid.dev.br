@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="630" viewBox="0 0 1200 630">
+<defs><linearGradient id="bg" x2="1" y2=".38"><stop stop-color="#050914"/><stop offset="1" stop-color="#102c42"/></linearGradient><clipPath id="photo"><circle cx="940" cy="304" r="190"/></clipPath></defs>
+<rect width="1200" height="630" fill="url(#bg)"/>
+<circle cx="940" cy="304" r="195" fill="#68eafa"/>
+<image xlink:href="galeria-curada/sid_visual.JPG" x="750" y="114" width="380" height="380" clip-path="url(#photo)"/>
+<g font-family="Liberation Sans, sans-serif" font-weight="bold" fill="#f9fcff">
+<text x="74" y="100" font-size="27" letter-spacing="4" fill="#65e6fb">SID.DEV.BR</text>
+<text x="70" y="221" font-size="70" letter-spacing="-2">Sidinei Schaedler</text>
+<text x="72" y="291" font-size="49" fill="#65e6fb">QA Júnior</text>
+<g font-size="34" fill="#d2deea" font-weight="normal">
+<text x="74" y="371">Testes de API e regressão</text>
+<text x="74" y="417">Postman, Python e PowerShell</text></g>
+<path d="M74 482H689" stroke="#42718f" stroke-width="2"/>
+<text x="74" y="541" font-size="27">10 casos de teste</text><text x="356" y="541" font-size="27">3 relatórios de defeitos</text></g></svg>

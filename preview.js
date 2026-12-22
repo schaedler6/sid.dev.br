@@ -71,11 +71,11 @@ createParticles();
 drawParticles();
 
 const heroOrb = document.querySelector(".hero-orbisite-alpha-video");
-const orbVisible = window.matchMedia("(width > 1000px)");
+const orbVisible = window.matchMedia("(width > 1000px) and (prefers-reduced-motion: no-preference)");
 
 function updateHeroOrb() {
   if (!heroOrb) return;
-  if (orbVisible.matches) {
+  if (orbVisible.matches && !navigator.connection?.saveData) {
     if (!heroOrb.hasAttribute("src")) heroOrb.src = heroOrb.dataset.src;
     return;
   }
@@ -267,55 +267,3 @@ updateHeroOrb();
 
 
 // ============================================================
-// SID_START_PACMAN_GITHUB_JS_FORCE_20260612
-// Troca o card "Carregando repositórios" por animação Pac-Man
-// ============================================================
-
-(function () {
-  function sidApplyPacmanGithubLoading() {
-    const githubBox = document.querySelector("#github-projects");
-    if (!githubBox) return;
-
-    const cards = Array.from(githubBox.children);
-
-    cards.forEach(function (card) {
-      const text = (card.textContent || "").toLowerCase();
-
-      if (
-        text.includes("carregando projetos") ||
-        text.includes("carregando repositórios") ||
-        text.includes("carregando repositorios") ||
-        text.includes("buscando repositórios") ||
-        text.includes("buscando repositorios")
-      ) {
-        card.classList.add("github-pacman-card");
-
-        card.innerHTML = `
-          <div class="github-loading-pacman">
-            <div class="pacman-scene" aria-hidden="true">
-              <div class="pacman"></div>
-              <div class="pacman-dots">
-                <span></span>
-                <span></span>
-                <span></span>
-                <span></span>
-                <span></span>
-              </div>
-            </div>
-
-            <span class="github-loading-label">GitHub</span>
-            <h3>Carregando repositórios...</h3>
-            <p>Buscando projetos públicos de @schaedler6.</p>
-          </div>
-        `;
-      }
-    });
-  }
-
-  sidApplyPacmanGithubLoading();
-  setTimeout(sidApplyPacmanGithubLoading, 80);
-  setTimeout(sidApplyPacmanGithubLoading, 300);
-  setTimeout(sidApplyPacmanGithubLoading, 800);
-})();
-
-// SID_END_PACMAN_GITHUB_JS_FORCE_20260612
