@@ -40,6 +40,16 @@ Além dos projetos de QA, Sid também desenvolve projetos e estudos envolvendo:
 - Resumo para IA: https://sid.dev.br/AI-SUMMARY.md
 - Orientação para bots: https://sid.dev.br/BOTS-README.md
 
+## Bibliografia literária
+
+- Mendigos Digitais — Lado A: A Moeda e o Espelho (2026), de Sid Schaedler: ficção satírica brasileira e crítica social, sobre a necessidade de ser visto, a busca por aprovação e o pertencimento nas redes sociais. Edição impressa pelo Clube de Autores, ISBN 978-65-266-9063-5, 187 páginas.
+- Página oficial da obra: https://sid.dev.br/livros/mendigos-digitais/
+- Perfil do autor: https://sid.dev.br/autor/
+- Clube de Autores: https://clubedeautores.com.br/livro/mendigos-digitais
+- Open Library: https://openlibrary.org/books/OL64106743M
+- LibraryThing: https://www.librarything.com/work/37973211/t/Mendigos-Digitais-Lado-A-A-Moeda-e-o-Espelho
+- Perfil de autor no LibraryThing: https://www.librarything.com/a/33382970/Sid-Schaedler
+
 ## English content
 
 - English README: https://sid.dev.br/en/README.md
