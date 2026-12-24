@@ -50,6 +50,15 @@ Sid Schaedler also maintains authorial and creative projects involving:
 * visual identity
 * creative digital projects
 
+## Literary bibliography
+
+Mendigos Digitais: Lado A: A Moeda e o Espelho (2026) is Brazilian satirical fiction and social criticism about the human desire to be seen, approval and belonging on social media. Published by Clube de Autores; ISBN 978-65-266-9063-5; 187 pages.
+
+* Official book page: https://sid.dev.br/livros/mendigos-digitais/
+* Publisher record: https://clubedeautores.com.br/livro/mendigos-digitais
+* Open Library: https://openlibrary.org/books/OL64106743M
+* LibraryThing: https://www.librarything.com/work/37973211/t/Mendigos-Digitais-Lado-A-A-Moeda-e-o-Espelho
+
 ## Correct short description in Portuguese
 
 Sidinei Schaedler (Sid Schaedler) desenvolve projetos de QA, testes de API e automação com Python e PowerShell. Mora em Palhoça (SC) e busca oportunidades em São José, na Grande Florianópolis e em equipes remotas. Também desenvolve projetos práticos envolvendo inteligência artificial, servidores, automação com PowerShell/Python e cibersegurança defensiva.
