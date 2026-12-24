@@ -88,6 +88,8 @@ O posicionamento correto é candidato a vagas de QA Júnior com experiência em 
 - Blog e guias de QA: https://sid.dev.br/artigos/
 - RSS literário: https://sid.dev.br/artigos/rss.xml
 - Contato para entrevistas e resenhas: https://sid.dev.br/imprensa/resenhas/
+- [A sentença dos números: quando o silêncio de uma tela parece rejeição](https://sid.dev.br/artigos/quando-o-silencio-da-tela-parece-rejeicao/)
+- [O que são mendigos digitais?](https://sid.dev.br/artigos/o-que-sao-mendigos-digitais/)
 - [Por que todo mundo virou mendigo digital?](https://sid.dev.br/artigos/por-que-todo-mundo-virou-mendigo-digital/)
 - [Quando uma curtida vira obrigação](https://sid.dev.br/artigos/curtidas-e-aprovacao/)
 - [A foto que ninguém postou](https://sid.dev.br/artigos/a-foto-que-ninguem-postou/)
