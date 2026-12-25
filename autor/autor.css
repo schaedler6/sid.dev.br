@@ -51,6 +51,7 @@ h1{font-size:clamp(2.6rem,6.4vw,5.25rem);letter-spacing:-.035em;margin-bottom:30
 .series{grid-column:1/-1;font-size:.84rem;color:var(--muted);margin:0;max-width:88ch}
 .bio-section{padding-block:22px 90px;display:grid;grid-template-columns:1fr 2fr;gap:70px}
 .bio-section>div{max-width:68ch}
+#biografia img{width:160px;max-width:100%;height:auto;border-radius:12px;margin-bottom:18px}
 .press-section{background:var(--surface);border-block:1px solid var(--line)}
 .press-layout{display:grid;grid-template-columns:1fr 1fr;gap:90px;padding-block:60px}
 .press-layout h2{margin-bottom:24px}
