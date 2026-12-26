@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; frame-src https://docs.google.com/forms/; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <title>O que quem já leu está dizendo sobre Mendigos Digitais | Sid Schaedler</title>
 <meta name="description" content="Confira opiniões enviadas sobre Mendigos Digitais, de Sid Schaedler, e compartilhe a sua resenha.">
@@ -15,8 +15,7 @@
 <meta property="og:image" content="https://sid.dev.br/livros/mendigos-digitais/capa-960.webp">
 <meta property="og:locale" content="pt_BR">
 <link rel="stylesheet" href="/editorial.css">
-<link rel="stylesheet" href="leitor.css">
-<script defer src="leitor.js"></script>
+<link rel="stylesheet" href="leitor.css?v=20261226-form">
 </head>
 <body>
 <a class="skip-link" href="#conteudo">Ir para as resenhas</a>
@@ -38,33 +37,11 @@
 <h2 id="titulo-formulario">Já leu? Deixe sua resenha</h2>
 <p>Que cena ficou com você? O que fez você rir, discordar ou lembrar de alguém?</p>
 <p>Se quiser que a sua opinião apareça aqui, selecione a autorização de publicação no formulário.</p>
-<form id="leitura" hidden autocomplete="off">
-<label for="texto">Sua resenha</label>
-<textarea id="texto" rows="6" required maxlength="1500" placeholder="A parte que mais me marcou foi…" aria-describedby="dica"></textarea>
-<div class="linha"><small id="dica">Evite dados pessoais e spoilers.</small><small id="total">0 / 1500</small></div>
-<fieldset>
-<legend>Como posso usar sua mensagem?</legend>
-<label class="opcao"><input type="radio" name="uso" value="publico" required><span><b>Autorizo a publicação no sid.dev.br</b><small>Sid Schaedler pode publicar esta resenha com a assinatura abaixo, após revisão.</small></span></label>
-<label class="opcao"><input type="radio" name="uso" value="privado" required><span><b>Só para o autor</b><small>Não autorizo a publicação.</small></span></label>
-</fieldset>
-<label for="nome">Nome ou apelido <small>(opcional)</small></label>
-<input id="nome" type="text" maxlength="55" aria-describedby="assinatura">
-<small id="assinatura">Sem assinatura, o texto será identificado como “Leitor anônimo”.</small>
-<p class="aviso">O site prepara uma mensagem sem salvar o texto. Você confirma o envio no seu aplicativo de e-mail. Sid verá seu endereço de remetente e não o publicará.</p>
-<button class="primario" type="submit">Revisar mensagem</button>
-</form>
-<noscript>Ative o JavaScript para preparar o e-mail ou use a opção do Clube de Autores abaixo.</noscript>
-<section id="revisao" hidden aria-labelledby="titulo">
-<h2 id="titulo" tabindex="-1">Confira antes de enviar</h2>
-<p id="previa"></p>
-<p>Envie para <strong id="destino"></strong>. A mensagem ainda não foi enviada.</p>
-<a id="abrir" class="primario">Abrir aplicativo de e-mail</a>
-<p id="ajuda">Se o aplicativo não abrir pelo TikTok, copie a mensagem e cole no seu e-mail. Confira se o texto está completo antes de enviar.</p>
-<div class="acoes"><button type="button" id="copiar">Copiar mensagem</button><button type="button" id="editar">Voltar e editar</button></div>
-<p id="estado" role="status"></p>
+<p class="aviso">Envie sua resenha diretamente aqui. Não é necessário ter conta Google nem informar e-mail. O Google Formulários armazena sua mensagem na conta privada do autor. Você decide se autoriza publicar o texto com seu nome ou apelido. Evite dados pessoais.</p>
+<iframe class="resenha-integrada" title="Formulário de resenhas de Mendigos Digitais" src="https://docs.google.com/forms/d/e/1FAIpQLSfkmVDi_qG3x7OE6t7ySPT0gX_9edseS2f1p-8hPwlKvWqLrg/viewform?embedded=true" width="640" height="850" referrerpolicy="no-referrer">Carregando formulário…</iframe>
+<p>Não conseguiu visualizar o formulário? <a href="https://docs.google.com/forms/d/e/1FAIpQLSfkmVDi_qG3x7OE6t7ySPT0gX_9edseS2f1p-8hPwlKvWqLrg/viewform" target="_blank" rel="noopener noreferrer">Abra o formulário em uma nova guia.</a></p>
 </section>
-</section>
-<aside><p>Para retirar uma autorização, responda à mensagem original ou <a href="/autor/#contato">fale com o autor</a>.</p>
+<aside><p>Para retirar uma autorização, <a href="/autor/#contato">fale com o autor</a> e indique a resenha que você enviou.</p>
 <p>Prefere comentar em público? <a href="https://clubedeautores.com.br/livro/mendigos-digitais">Acesse o Clube de Autores</a> e faça login na seção de comentários.</p>
 <a href="/imprensa/resenhas/">Já publicou uma crítica em outro site?</a></aside>
 <section aria-labelledby="titulo-compra">
